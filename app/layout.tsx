@@ -10,7 +10,7 @@ const _playfair = Playfair_Display({ subsets: ["latin"] })
 const _caveat = Caveat({ subsets: ["latin"], weight: ["400", "500", "600", "700"] })
 
 export const metadata: Metadata = {
-  title: "Happy Birthday My Love 💕",
+  title: "Happy Birthday Shuhadha",
   description: "A special birthday surprise for you",
   generator: "v0.app",
   icons: {
