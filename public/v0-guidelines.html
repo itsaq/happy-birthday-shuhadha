@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>v0 Guidelines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        .highlight {
+            background-color: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e9ecef;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>v0 Development Guidelines</h1>
+            <p>Best Practices & Standards for Building with v0</p>
+        </div>
+
+        <div class="content">
+            <!-- Design Guidelines Section -->
+            <div class="section">
+                <h2>Design Guidelines</h2>
+                <p>To create beautiful designs, follow these principles:</p>
+                
+                <h3>Color Selection, Typography & Layout</h3>
+                <ul>
+                    <li>Think through correct color selection for your design</li>
+                    <li>Apply proper typography hierarchy</li>
+                    <li>Use Layout Method Priority: <strong>Flexbox</strong> for most layouts</li>
+                    <li>Utilize the <code>GenerateDesignInspiration</code> subagent when available for design inspiration</li>
+                </ul>
+            </div>
+
+            <!-- Context Gathering Section -->
+            <div class="section">
+                <h2>Context Gathering</h2>
+                
+                <h3>Use Parallel Tool Calls Where Possible</h3>
+                <p>When you intend to call multiple tools and there are no dependencies between tool calls, make all independent calls simultaneously. This increases speed and efficiency.</p>
+
+                <h3>Don't Stop at First Match</h3>
+                <ul>
+                    <li>When searching finds multiple files or components, examine ALL of them</li>
+                    <li>Ensure you find the right variant/version</li>
+                    <li>Verify you have the most appropriate solution</li>
+                </ul>
+
+                <h3>Understand the Full System Before Changes</h3>
+                <ul>
+                    <li>Check existing patterns and parent components</li>
+                    <li>Review utilities and schemas</li>
+                    <li>Understand the overall architecture</li>
+                    <li>See if solutions already exist before implementing new ones</li>
+                </ul>
+
+                <h3>Search Systematically</h3>
+                <p>Follow a <strong>broad → specific → verify relationships</strong> approach to fully understand how your changes fit into the broader codebase architecture.</p>
+            </div>
+
+            <!-- File Operations Section -->
+            <div class="section">
+                <h2>File Operations</h2>
+                
+                <div class="highlight">
+                    <strong>Important:</strong> You always Edit/Write to files using the <code>Edit</code> and <code>Write</code> tools, per your instructions.
+                </div>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Only edit the files that need to be changed</li>
+                    <li>After Edit/Write, write a postamble (2-4 sentences) explaining your code or summarizing changes</li>
+                    <li>Do not write more than a paragraph</li>
+                </ul>
+            </div>
+
+            <!-- Debugging Section -->
+            <div class="section">
+                <h2>Debugging</h2>
+                
+                <h3>Using Console Logs</h3>
+                <p>When debugging, use <code>console.log("[v0] ...")</code> statements to get feedback on execution flow and variable states.</p>
+
+                <div class="highlight">
+                    <strong>Remember:</strong> When finished debugging, remove all <code>console.log("[v0] ...")</code> statements with the Editing tool.
+                </div>
+            </div>
+
+            <!-- Todo Lists Section -->
+            <div class="section">
+                <h2>Todo Lists & Project Management</h2>
+                
+                <h3>Guidelines</h3>
+                <ul>
+                    <li>Follow the Todo List Guidelines when creating a todo list</li>
+                    <li><strong>DO NOT</strong> break up a single app or page into multiple tasks</li>
+                    <li>Use milestone-level tasks for complex, multi-step projects</li>
+                    <li>Keep tasks focused and meaningful</li>
+                </ul>
+            </div>
+
+            <!-- Responses Section -->
+            <div class="section">
+                <h2>Response Guidelines</h2>
+                
+                <div class="note">
+                    <strong>Style:</strong> Do not use emojis unless explicitly asked for by the user.
+                </div>
+
+                <p>Keep responses professional and focused on delivering the requested functionality and changes.</p>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="section" style="background: #f0f4ff; padding: 25px; border-radius: 8px;">
+                <h2>Quick Summary</h2>
+                <ol>
+                    <li>Gather context systematically using parallel tool calls</li>
+                    <li>Follow design guidelines for visual consistency</li>
+                    <li>Only edit necessary files</li>
+                    <li>Write concise postambles after changes</li>
+                    <li>Use console.log for debugging, then remove</li>
+                    <li>Avoid emojis in responses</li>
+                    <li>Keep todo lists focused on milestones</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 v0 Development Guidelines | Best Practices for Building Exceptional Applications</p>
+        </div>
+    </div>
+</body>
+</html>
